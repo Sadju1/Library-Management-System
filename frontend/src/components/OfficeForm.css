@@ -1,0 +1,254 @@
+/* Office assignment page: simple, light and centered. */
+
+/* Page-level overrides of the Vite template styles in index.css
+   (dark mode, the 1126px bordered #root, large headings). */
+:root {
+  background: #f4f6f8;
+  color-scheme: light;
+}
+
+#root {
+  border-inline: none;
+  min-height: auto;
+}
+
+.office-page {
+  color-scheme: light;
+  color: #1f2933;
+  text-align: left;
+  font-size: 16px;
+  line-height: 1.4;
+  padding: 24px 16px;
+}
+
+.office-container {
+  max-width: 460px;
+  margin: 0 auto;
+  background: #ffffff;
+  border: 1px solid #d9dee3;
+  border-radius: 6px;
+  padding: 20px 24px;
+}
+
+.office-title {
+  font-size: 22px;
+  letter-spacing: normal;
+  color: #1f2933;
+  text-align: center;
+  margin: 0 0 12px;
+}
+
+.office-section {
+  padding: 14px 0;
+  border-top: 1px solid #e4e7eb;
+}
+
+.office-heading {
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  color: #1f2933;
+  margin: 0 0 12px;
+}
+
+.office-field {
+  display: grid;
+  grid-template-columns: 120px 1fr;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.office-field label {
+  font-weight: 500;
+  color: #323f4b;
+}
+
+.office-field input {
+  height: 36px;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0 10px;
+  font: inherit;
+  color: #1f2933;
+  background: #ffffff;
+  border: 1px solid #b8c1cc;
+  border-radius: 4px;
+}
+
+.office-field input:focus {
+  outline: 2px solid #9db8d6;
+  border-color: #2f5d8a;
+}
+
+.office-actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.office-button {
+  min-width: 100px;
+  height: 36px;
+  padding: 0 16px;
+  font: inherit;
+  font-weight: 600;
+  color: #ffffff;
+  background: #2f5d8a;
+  border: 1px solid #264d73;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.office-button:hover {
+  background: #264d73;
+}
+
+.office-button-delete {
+  background: #a33a3a;
+  border-color: #8a2f2f;
+}
+
+.office-button-delete:hover {
+  background: #8a2f2f;
+}
+
+.office-button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.office-error {
+  color: #b42318;
+  margin: 10px 0 0;
+}
+
+.office-muted {
+  color: #616e7c;
+  margin: 0;
+}
+
+.office-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.office-table th,
+.office-table td {
+  padding: 5px 8px;
+  border-bottom: 1px solid #e4e7eb;
+  text-align: left;
+}
+
+.office-table th {
+  color: #52606d;
+  font-weight: 600;
+}
+
+/* Page switch (Save / Delete Office | All Offices) */
+.office-nav {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  padding: 16px 16px 0;
+  color-scheme: light;
+}
+
+.office-nav button {
+  height: 32px;
+  padding: 0 14px;
+  font: inherit;
+  font-size: 14px;
+  color: #323f4b;
+  background: #ffffff;
+  border: 1px solid #b8c1cc;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.office-nav button.active {
+  color: #ffffff;
+  background: #2f5d8a;
+  border-color: #264d73;
+}
+
+/* All Offices page */
+.office-container-wide {
+  max-width: 720px;
+}
+
+.office-actions-cell {
+  white-space: nowrap;
+}
+
+.office-table td.office-actions-cell .office-button + .office-button {
+  margin-left: 6px;
+}
+
+.office-button-small {
+  min-width: 0;
+  height: 28px;
+  padding: 0 10px;
+  font-size: 13px;
+}
+
+.office-button-plain {
+  color: #323f4b;
+  background: #ffffff;
+  border-color: #b8c1cc;
+}
+
+.office-button-plain:hover {
+  background: #eef1f4;
+}
+
+.office-table-input {
+  height: 28px;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0 6px;
+  font: inherit;
+  color: #1f2933;
+  background: #ffffff;
+  border: 1px solid #b8c1cc;
+  border-radius: 4px;
+}
+
+.office-notice {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  max-width: calc(100% - 32px);
+  box-sizing: border-box;
+  z-index: 10;
+  padding: 10px 18px;
+  color: #14532d;
+  background: #e8f5e9;
+  border: 1px solid #81c784;
+  border-radius: 4px;
+  font-weight: 600;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+}
+
+@media (max-width: 480px) {
+  .office-container {
+    padding: 16px;
+  }
+
+  .office-field {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+
+  .office-actions .office-button {
+    width: 100%;
+  }
+
+  .office-actions-cell {
+    white-space: normal;
+  }
+
+  .office-table td.office-actions-cell .office-button {
+    margin: 2px 0 2px 6px;
+  }
+}
